@@ -1,0 +1,583 @@
+load_vel:
+
+  execucore:
+    type: "map"
+    scalar_wrapper: "velocity_model_load_vel"
+
+  description: "Читает одномерный NPY-массив скоростей и формирует регулярную сетку глубин от 0 до -len(vel)*step с заданным шагом"
+  variables:
+    filename:
+      name: "veldata_path"
+      description: "Путь к NPY-файлу с массивом скоростей"
+      type: "str"
+    step:
+      description: "Шаг по глубине, м"
+      type: "int"
+
+
+load_vel_with_deps:
+
+  execucore:
+    type: "map"
+    scalar_wrapper: "velocity_model_load_vel_with_deps"
+
+  description: "Читает скоростной профиль с явными глубинами из NPY-файла формы (N, 2): [глубина, скорость]"
+  variables:
+    filename:
+      name: "veldata_path"
+      description: "Путь к NPY-файлу с парами глубина — скорость"
+      type: "str"
+
+
+read_recs:
+
+  execucore:
+    type: "map"
+    scalar_wrapper: "receivers_read_recs"
+
+  description: "Читает координаты приёмников из NumPy-файла"
+  variables:
+    filename:
+      name: "rec_coords_path"
+      description: "Путь к NPY-файлу с координатами приёмников (N × 2)"
+      type: "str"
+
+
+get_coords_on_net:
+
+  execucore:
+    type: "map"
+    scalar_wrapper: "receivers_get_coords_on_net"
+
+  description: "Определяет положение приёмников на сетке источников для извлечения времени пробега"
+  variables:
+    coords:
+      name: "rec_coords"
+      description: "Объект с координатами приёмников"
+      type: "str"
+    region:
+      name: "region"
+      description: "Объект сетки гипотетических источников"
+      type: "str"
+
+
+create_region:
+
+  execucore:
+    type: "map"
+    scalar_wrapper: "region_create_region"
+
+  description: "Создаёт равномерную прямоугольную сетку гипотетических источников"
+  variables:
+    net_coords:
+      name: "region_coords"
+      type: "List[int]"
+      description: "Границы сетки [start_x, start_y, end_x, end_y], м"
+    step:
+      type: "int"
+      description: "Шаг между узлами сетки, м"
+
+
+get_velmodel:
+
+  execucore:
+    type: "map"
+    scalar_wrapper: "velocity_model_get_velmodel"
+
+  description: "Создаёт двумерную скоростную модель: первая ось — глубина, вторая — расстояние от начала сетки"
+  variables:
+    depths_vel:
+      name: "veldata"
+      description: "Объект одномерного скоростного профиля"
+      type: "str"
+    receiver_coords:
+      name: "rec_coords"
+      description: "Объект с координатами приёмников"
+      type: "str"
+    region:
+      name: "region"
+      description: "Объект сетки источников"
+      type: "str"
+    step:
+      type: "int"
+      description: "Шаг дискретизации поля, м"
+
+
+solve_eikonal:
+
+  execucore:
+    type: "map"
+    scalar_wrapper: "travel_time_solve_eikonal"
+
+  description: "Решает уравнение Эйконала методом fast marching на 2D скоростном поле"
+  variables:
+    model:
+      name: "velmodel"
+      description: "Объект двумерной скоростной модели"
+      type: "str"
+    source:
+      type: "int"
+      description: "Глубина источника, м (отрицательная, от поверхности)"
+
+
+get_travel_time:
+
+  execucore:
+    type: "map"
+    scalar_wrapper: "travel_time_get_travel_time"
+
+  description: "Получает массив времён пробега от каждого приёмника до каждого источника на основе решения уравнения Эйконала"
+  variables:
+    eikonal_solve:
+      name: "eikonal_solve"
+      description: "Объект решения уравнения Эйконала"
+      type: "str"
+    rec_coords:
+      name: "rec_coords_on_net"
+      description: "Индексы приёмников на сетке для каждого источника"
+      type: "str"
+    dt:
+      description: "Шаг дискретизации сейсмограммы, мс"
+      type: "int"
+
+
+read_traces:
+
+  execucore:
+    type: "map"
+    scalar_wrapper: "traces_read_traces"
+
+  description: "Читает сейсмограмму из SEG-Y файла"
+  variables:
+    filename:
+      name: "traces_path"
+      description: "Путь к SEG-Y файлу"
+      type: "str"
+    normalize:
+      type: "bool"
+      default: false
+      description: "Если True, нормализует каждую трассу по максимальному значению"
+  expand:
+    - "filename"
+
+
+get_stat_corrs:
+
+  execucore:
+    type: "map"
+    scalar_wrapper: "static_corrections_get_stat_corrs"
+
+  description: "Вычисляет статические поправки итеративной кросс-корреляцией относительно опорного источника"
+  variables:
+    traces:
+      name: "traces_for_stat_corrs"
+      type: "str"
+      description: "Объект сейсмограммы"
+    region:
+      type: "str"
+      description: "Объект сетки источников"
+      name: "region"
+    travel_time:
+      type: "str"
+      description: "Объект времени пробега"
+      name: "travel_time_without_sc"
+    source_coords:
+      type: "List[int]"
+      description: "Координаты [X, Y] опорного источника, м"
+    time_interval:
+      type: "List[int]"
+      description: "Временное окно [начало, конец] в отсчётах"
+    amount_iters:
+      type: "int"
+      description: "Число итераций выравнивания"
+    batch_size:
+      type: "int"
+      description: "Размер пакета трасс за одну итерацию"
+    window_size:
+      type: "int"
+      description: "Полуширина окна поиска корреляции, отсчёты"
+    subtrahend:
+      type: "int"
+      description: "Уменьшение window_size на каждой итерации"
+
+
+apply_stat_corrs:
+
+  execucore:
+    type: "map"
+    scalar_wrapper: "static_corrections_apply_stat_corrs"
+
+  description: "Применяет статические поправки к времени пробега"
+  variables:
+    travel_time:
+      name: "travel_time_without_sc"
+      type: "str"
+      description: "Объект времени пробега без статических поправок"
+    static_corrections:
+      name: "stat_corrs"
+      type: "str"
+      description: "Объект статических поправок"
+
+
+hilb_filtration:
+
+  execucore:
+    type: "map"
+    scalar_wrapper: "traces_hilb_filtration"
+
+  description: "Вычисляет аналитический сигнал и заменяет амплитуды их модулем (выделение огибающей)"
+  variables:
+    traces:
+      name: "traces"
+      type: "str"
+      description: "Объект сейсмограммы"
+  expand:
+    - "traces"
+
+
+abs_filtration:
+
+  execucore:
+    type: "map"
+    scalar_wrapper: "traces_abs_filtration"
+
+  description: "Заменяет амплитуды трасс их абсолютными значениями"
+  variables:
+    traces:
+      name: "traces"
+      type: "str"
+      description: "Объект сейсмограммы"
+  expand:
+    - "traces"
+
+
+frequency_filtration:
+
+  execucore:
+    type: "map"
+    scalar_wrapper: "traces_frequency_filtration"
+
+  description: "Применяет полосовой фильтр 15–60 Гц и режекторные фильтры на 20, 40 и 50 Гц"
+  variables:
+    traces:
+      name: "traces"
+      type: "str"
+      description: "Объект сейсмограммы"
+  expand:
+    - "traces"
+
+
+merge_traces:
+
+  execucore:
+    type: "map"
+    scalar_wrapper: "traces_merge_traces"
+
+  description: "Объединяет две сейсмограммы по оси времени"
+  variables:
+    traces1:
+      name: "raw_traces"
+      type: "str"
+      description: "Объект основной сейсмограммы"
+    traces2:
+      name: "traces_to_merge"
+      type: "str"
+      description: "Объект дополнительной сейсмограммы"
+    part_size:
+      type: "int"
+      description: "Число отсчётов из второй сейсмограммы для добавления"
+  expand:
+    - traces1
+    - traces2
+
+
+get_cube:
+
+  execucore:
+    type: "map"
+    scalar_wrapper: "cube_get_cube"
+
+  description: "Когерентное суммирование трасс с учётом времени пробега для каждого положения источника"
+  variables:
+    traces:
+      name: "filtered_traces"
+      description: "Объект отфильтрованной сейсмограммы"
+      type: "str"
+    travel_time:
+      name: "travel_time"
+      description: "Объект времени пробега"
+      type: "str"
+    region:
+      name: "region"
+      description: "Объект сетки источников"
+      type: "str"
+  expand:
+    - traces
+
+
+get_cube_with_tensor:
+
+  execucore:
+    type: "map"
+    scalar_wrapper: "cube_get_cube_with_tensor"
+
+  description: "Когерентное суммирование с учётом тензора моментов источника"
+  variables:
+    traces:
+      name: "filtered_traces"
+      description: "Объект сейсмограммы"
+      type: "str"
+    travel_time:
+      name: "travel_time"
+      description: "Объект времени пробега"
+      type: "str"
+    receivers:
+      name: "rec_coords"
+      description: "Объект координат приёмников"
+      type: "str"
+    region:
+      name: "region"
+      description: "Объект сетки источников"
+      type: "str"
+    tensor:
+      name: "tensor"
+      description: "Объект тензора моментов (6 компонент)"
+      type: "List[float]"
+  expand:
+    - traces
+
+
+get_cumsum:
+
+  execucore:
+    type: "map"
+    scalar_wrapper: "cube_get_cumsum"
+
+  description: "Скользящее усреднение куба когерентности по оси времени с окном kernel_size"
+  variables:
+    cube_without_cumsum:
+      name: "cube_without_cumsum"
+      type: "str"
+      description: "Объект куба когерентности"
+    kernel_size:
+      type: "int"
+      description: "Размер окна усреднения в отсчётах"
+    zero_padding:
+      type: "bool"
+      default: false
+      description: "Если True, дополняет начало нулями перед суммированием"
+  expand:
+    - cube_without_cumsum
+
+
+get_slice:
+
+  execucore:
+    type: "map"
+    scalar_wrapper: "interpretation_get_slice"
+
+  description: "Строит пространственные срезы куба когерентности в моменты пиков"
+  variables:
+    maxes:
+      name: "maxes"
+      description: "Объект максимумов когерентности"
+      type: "str"
+    cube:
+      name: "cube"
+      description: "Объект куба когерентности"
+      type: "str"
+    region:
+      name: "region"
+      description: "Объект сетки источников"
+      type: "str"
+    rec_coords:
+      name: "rec_coords"
+      description: "Объект координат приёмников"
+      type: "str"
+  expand:
+    - cube
+    - maxes
+
+
+get_detect_function:
+
+  execucore:
+    type: "map"
+    scalar_wrapper: "detect_function_get_detect_function"
+
+  description: "Вычисляет функцию детектирования как пространственный максимум куба по модулю"
+  variables:
+    cube:
+      name: "cube"
+      description: "Объект куба когерентности"
+      type: "str"
+  expand:
+    - cube
+
+
+plot_detect_function:
+
+  execucore:
+    type: "map"
+    scalar_wrapper: "interpretation_plot_detect_function"
+
+  description: "Строит график функции детектирования и её модуля"
+  variables:
+    detect_function:
+      name: "detect_function"
+      description: "Объект функции детектирования"
+      type: "str"
+    threshold_value_up:
+      type: "float"
+      description: "Абсолютный верхний порог амплитуды"
+    threshold_value_down:
+      type: "float"
+      description: "Абсолютный нижний порог амплитуды"
+  expand:
+    - detect_function
+
+
+get_maxes:
+
+  execucore:
+    type: "map"
+    scalar_wrapper: "maxes_get_maxes"
+
+  description: "Находит максимум когерентности на каждом временном срезе куба"
+  variables:
+    detect_function:
+      name: "detect_function"
+      description: "Объект функции детектирования"
+      type: "str"
+    cube:
+      name: "cube"
+      description: "Объект куба когерентности"
+      type: "str"
+    region:
+      name: "region"
+      description: "Объект сетки источников"
+      type: "str"
+  expand:
+    - cube
+    - detect_function
+
+
+filter_maxes:
+
+  execucore:
+    type: "map"
+    scalar_wrapper: "maxes_filter_maxes"
+
+  description: "Отбирает значимые максимумы по порогам амплитуды и минимальному расстоянию по времени"
+  variables:
+    maxes:
+      name: "raw_maxes"
+      description: "Объект всех найденных максимумов"
+      type: "str"
+    radius:
+      description: "Минимальное расстояние по времени между событиями, отсчеты"
+      type: "float"
+    threshold_up:
+      description: "Абсолютный верхний порог амплитуды (включительно)"
+      type: "float"
+    threshold_down:
+      description: "Абсолютный нижний порог амплитуды (включительно)"
+      type: "float"
+    kernel_size:
+      description: "Сдвиг времени для принятых максимумов, отсчёты"
+      type: "int"
+  expand:
+    - maxes
+
+
+draw_maxes_at_detect_function:
+
+  execucore:
+    type: "map"
+    scalar_wrapper: "interpretation_draw_maxes_at_detect_function"
+
+  description: "Отмечает каждый найденный максимум на графике функции детектирования"
+  variables:
+    maxes:
+      name: "maxes"
+      description: "Объект отфильтрованных максимумов"
+      type: "str"
+    detect_function:
+      name: "detect_function"
+      description: "Объект функции детектирования"
+      type: "str"
+  expand:
+    - maxes
+    - detect_function
+
+
+draw_tt_at_traces:
+
+  execucore:
+    type: "map"
+    scalar_wrapper: "interpretation_draw_tt_at_traces"
+
+  description: "Визуализирует годограф суммирования и кинематически выровненную сейсмограмму для каждого максимума"
+  variables:
+    maxes:
+      name: "maxes"
+      description: "Объект максимумов когерентности"
+      type: "str"
+    traces:
+      name: "filtered_traces"
+      type: "str"
+      description: "Объект сейсмограммы"
+    travel_times:
+      name: "travel_time"
+      description: "Объект времени пробега"
+      type: "str"
+    region:
+      name: "region"
+      description: "Объект сетки источников"
+      type: "str"
+    radius:
+      type: "int"
+      description: "Полуширина временного окна визуализации, отсчёты"
+    vmin:
+      type: "float"
+      description: "Нижняя граница цветовой шкалы"
+    vmax:
+      type: "float"
+      description: "Верхняя граница цветовой шкалы"
+  expand:
+    - traces
+
+draw_maxes_at_timeline:
+
+  execucore:
+    type: "map"
+    scalar_wrapper: "interpretation_draw_maxes_at_timeline"
+
+  description: "Отображает все события на диаграмме «время — амплитуда»"
+  variables:
+    maxes:
+      name: "maxes"
+      type: "str"
+      description: "Список объектов максимумов"
+  expand:
+    - maxes
+
+
+draw_maxes_at_square:
+
+  execucore:
+    type: "map"
+    scalar_wrapper: "interpretation_draw_maxes_at_square"
+
+  description: "Отображает все события на плане (X, Y) в пределах сетки источников"
+  variables:
+    maxes:
+      type: "str"
+      name: "maxes"
+      description: "Список объектов максимумов"
+    region:
+      name: "region"
+      description: "Объект сетки источников"
+      type: "str"
+  expand:
+    - maxes
