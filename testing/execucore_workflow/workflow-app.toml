@@ -1,0 +1,39 @@
+name = "test_wf"
+username = "----*ваше имя пользователя*---"
+declaration_url = "file://localhost/$PWD/declaration.toml"
+experiments_number = 1
+[[remote]]
+name = "----*название хоста в ssh конфиге*---"
+type = "ssh"
+workload_manager = "execucore"
+
+[remote.config]
+name = "----*название хоста в ssh конфиге*---"
+config_path = "~/.ssh/config"
+
+[inputs]
+create_region__net_coords = [ -100, -100, 500, 500,]
+create_region__step = 10
+load_vel_with_deps__filename = "----*путь к папке репозитория*----/testing/synthetic_data/velocity_model.npy"
+read_recs__filename = "----*путь к папке репозитория*----/testing/synthetic_data/receivers_coords.npy"
+get_velmodel__step = 10
+solve_eikonal__source = -450
+get_travel_time__dt = 2
+read_traces__filename = "----*путь к папке репозитория*----/testing/synthetic_data/traces.sgy"
+read_traces__normalize = false
+filter_maxes__radius = 30
+filter_maxes__threshold_up = 110
+filter_maxes__threshold_down = 50
+filter_maxes__kernel_size = 0
+draw_tt_at_traces__radius = 90
+draw_tt_at_traces__vmin = -0.1
+draw_tt_at_traces__vmax = 0.1
+plot_detect_function__threshold_value_up = 110
+plot_detect_function__threshold_value_down = 50
+map_vars_file = "----*путь к папке репозитория*----/map_vars_file.json"
+
+[hardware_requirements.----*название хоста в ssh конфиге*---]
+nodes_limit = 1
+cpu_limit = 1
+memory_limit = "4G"
+time_limit = "00-00:30:00"

@@ -1,0 +1,285 @@
+domain = "msm"
+declarations_url = "file://localhost/$PWD/dtypes"
+
+[variables.create_region__net_coords]
+type = "[i32]"
+is_input = true
+
+[variables.create_region__step]
+type = "i32"
+is_input = true
+
+[variables.region]
+type = "i32"
+
+[variables.load_vel_with_deps__filename]
+type = "str"
+is_input = true
+
+[variables.veldata]
+type = "str"
+
+[variables.read_recs__filename]
+type = "str"
+is_input = true
+
+[variables.rec_coords]
+type = "str"
+
+[variables.load_vel_with_deps__veldata]
+type = "str"
+
+[variables.read_recs__rec_coords]
+type = "str"
+
+[variables.create_region__region]
+type = "str"
+
+[variables.get_velmodel__step]
+type = "i32"
+is_input = true
+
+[variables.velmodel]
+type = "i32"
+
+[variables.get_velmodel__velmodel]
+type = "str"
+
+[variables.solve_eikonal__source]
+type = "i32"
+is_input = true
+
+[variables.eikonal_solve]
+type = "i32"
+
+[variables.rec_coords_on_net]
+type = "str"
+
+[variables.solve_eikonal__eikonal_solve]
+type = "str"
+
+[variables.get_coords_on_net__rec_coords_on_net]
+type = "str"
+
+[variables.get_travel_time__dt]
+type = "i32"
+is_input = true
+
+[variables.travel_time]
+type = "i32"
+
+[variables.read_traces__filename]
+type = "str"
+is_input = true
+
+[variables.read_traces__normalize]
+type = "bool"
+is_input = true
+
+[variables.traces]
+type = "bool"
+
+[variables.read_traces__traces]
+type = "str"
+
+[variables.filtered_traces]
+type = "str"
+
+[variables.frequency_filtration__filtered_traces]
+type = "str"
+
+[variables.get_travel_time__travel_time]
+type = "str"
+
+[variables.cube]
+type = "str"
+
+[variables.get_cube__cube]
+type = "str"
+
+[variables.detect_function]
+type = "str"
+
+[variables.get_detect_function__detect_function]
+type = "str"
+
+[variables.raw_maxes]
+type = "str"
+
+[variables.get_maxes__raw_maxes]
+type = "i32"
+
+[variables.filter_maxes__radius]
+type = "f32"
+is_input = true
+
+[variables.filter_maxes__threshold_up]
+type = "f32"
+is_input = true
+
+[variables.filter_maxes__threshold_down]
+type = "f32"
+is_input = true
+
+[variables.filter_maxes__kernel_size]
+type = "i32"
+is_input = true
+
+[variables.filter_maxes__maxes]
+type = "str"
+
+[variables.draw_maxes_at_detect_function__chart_max_at_detect_function]
+type = "str"
+
+[variables.draw_maxes_at_square__chart_maxes_at_square]
+type = "str"
+
+[variables.draw_maxes_at_timeline__chart_maxes_at_timeline]
+type = "str"
+
+[variables.draw_tt_at_traces__radius]
+type = "i32"
+is_input = true
+
+[variables.draw_tt_at_traces__vmin]
+type = "f32"
+is_input = true
+
+[variables.draw_tt_at_traces__vmax]
+type = "f32"
+is_input = true
+
+[variables.draw_tt_at_traces__chart_tt_at_traces_wo_sc]
+type = "f32"
+
+[variables.get_slice__slices]
+type = "str"
+
+[variables.plot_detect_function__threshold_value_up]
+type = "f32"
+is_input = true
+
+[variables.plot_detect_function__threshold_value_down]
+type = "f32"
+is_input = true
+
+[variables.plot_detect_function__chart_detect_function]
+type = "f32"
+
+[variables.map_vars_file]
+type = "str"
+is_input = true
+
+[operations.region_create_region]
+type = "map"
+declaration_url = "file://localhost/home/golub/MSM_ComputeModel/execucore_ops/ops/region_create_region/declaration.toml"
+inputs = [ "create_region__net_coords", "create_region__step", "map_vars_file",]
+outputs = [ "create_region__region",]
+
+[operations.velocity_model_load_vel_with_deps]
+type = "map"
+declaration_url = "file://localhost/home/golub/MSM_ComputeModel/execucore_ops/ops/velocity_model_load_vel_with_deps/declaration.toml"
+inputs = [ "load_vel_with_deps__filename", "map_vars_file",]
+outputs = [ "load_vel_with_deps__veldata",]
+
+[operations.receivers_read_recs]
+type = "map"
+declaration_url = "file://localhost/home/golub/MSM_ComputeModel/execucore_ops/ops/receivers_read_recs/declaration.toml"
+inputs = [ "read_recs__filename", "map_vars_file",]
+outputs = [ "read_recs__rec_coords",]
+
+[operations.velocity_model_get_velmodel]
+type = "map"
+declaration_url = "file://localhost/home/golub/MSM_ComputeModel/execucore_ops/ops/velocity_model_get_velmodel/declaration.toml"
+inputs = [ "load_vel_with_deps__veldata", "read_recs__rec_coords", "create_region__region", "get_velmodel__step", "map_vars_file",]
+outputs = [ "get_velmodel__velmodel",]
+
+[operations.travel_time_solve_eikonal]
+type = "map"
+declaration_url = "file://localhost/home/golub/MSM_ComputeModel/execucore_ops/ops/travel_time_solve_eikonal/declaration.toml"
+inputs = [ "get_velmodel__velmodel", "solve_eikonal__source", "map_vars_file",]
+outputs = [ "solve_eikonal__eikonal_solve",]
+
+[operations.receivers_get_coords_on_net]
+type = "map"
+declaration_url = "file://localhost/home/golub/MSM_ComputeModel/execucore_ops/ops/receivers_get_coords_on_net/declaration.toml"
+inputs = [ "read_recs__rec_coords", "create_region__region", "map_vars_file",]
+outputs = [ "get_coords_on_net__rec_coords_on_net",]
+
+[operations.travel_time_get_travel_time]
+type = "map"
+declaration_url = "file://localhost/home/golub/MSM_ComputeModel/execucore_ops/ops/travel_time_get_travel_time/declaration.toml"
+inputs = [ "solve_eikonal__eikonal_solve", "get_coords_on_net__rec_coords_on_net", "get_travel_time__dt", "map_vars_file",]
+outputs = [ "get_travel_time__travel_time",]
+
+[operations.traces_read_traces]
+type = "map"
+declaration_url = "file://localhost/home/golub/MSM_ComputeModel/execucore_ops/ops/traces_read_traces/declaration.toml"
+inputs = [ "read_traces__filename", "read_traces__normalize", "map_vars_file",]
+outputs = [ "read_traces__traces",]
+
+[operations.traces_frequency_filtration]
+type = "map"
+declaration_url = "file://localhost/home/golub/MSM_ComputeModel/execucore_ops/ops/traces_frequency_filtration/declaration.toml"
+inputs = [ "read_traces__traces", "map_vars_file",]
+outputs = [ "frequency_filtration__filtered_traces",]
+
+[operations.cube_get_cube]
+type = "map"
+declaration_url = "file://localhost/home/golub/MSM_ComputeModel/execucore_ops/ops/cube_get_cube/declaration.toml"
+inputs = [ "frequency_filtration__filtered_traces", "get_travel_time__travel_time", "create_region__region", "map_vars_file",]
+outputs = [ "get_cube__cube",]
+
+[operations.detect_function_get_detect_function]
+type = "map"
+declaration_url = "file://localhost/home/golub/MSM_ComputeModel/execucore_ops/ops/detect_function_get_detect_function/declaration.toml"
+inputs = [ "get_cube__cube", "map_vars_file",]
+outputs = [ "get_detect_function__detect_function",]
+
+[operations.maxes_get_maxes]
+type = "map"
+declaration_url = "file://localhost/home/golub/MSM_ComputeModel/execucore_ops/ops/maxes_get_maxes/declaration.toml"
+inputs = [ "get_detect_function__detect_function", "get_cube__cube", "create_region__region", "map_vars_file",]
+outputs = [ "get_maxes__raw_maxes",]
+
+[operations.maxes_filter_maxes]
+type = "map"
+declaration_url = "file://localhost/home/golub/MSM_ComputeModel/execucore_ops/ops/maxes_filter_maxes/declaration.toml"
+inputs = [ "get_maxes__raw_maxes", "filter_maxes__radius", "filter_maxes__threshold_up", "filter_maxes__threshold_down", "filter_maxes__kernel_size", "map_vars_file",]
+outputs = [ "filter_maxes__maxes",]
+
+[operations.interpretation_draw_maxes_at_detect_function]
+type = "map"
+declaration_url = "file://localhost/home/golub/MSM_ComputeModel/execucore_ops/ops/interpretation_draw_maxes_at_detect_function/declaration.toml"
+inputs = [ "filter_maxes__maxes", "get_detect_function__detect_function", "map_vars_file",]
+outputs = [ "draw_maxes_at_detect_function__chart_max_at_detect_function",]
+
+[operations.interpretation_draw_maxes_at_square]
+type = "map"
+declaration_url = "file://localhost/home/golub/MSM_ComputeModel/execucore_ops/ops/interpretation_draw_maxes_at_square/declaration.toml"
+inputs = [ "filter_maxes__maxes", "create_region__region", "map_vars_file",]
+outputs = [ "draw_maxes_at_square__chart_maxes_at_square",]
+
+[operations.interpretation_draw_maxes_at_timeline]
+type = "map"
+declaration_url = "file://localhost/home/golub/MSM_ComputeModel/execucore_ops/ops/interpretation_draw_maxes_at_timeline/declaration.toml"
+inputs = [ "filter_maxes__maxes", "map_vars_file",]
+outputs = [ "draw_maxes_at_timeline__chart_maxes_at_timeline",]
+
+[operations.interpretation_draw_tt_at_traces]
+type = "map"
+declaration_url = "file://localhost/home/golub/MSM_ComputeModel/execucore_ops/ops/interpretation_draw_tt_at_traces/declaration.toml"
+inputs = [ "filter_maxes__maxes", "frequency_filtration__filtered_traces", "get_travel_time__travel_time", "create_region__region", "draw_tt_at_traces__radius", "draw_tt_at_traces__vmin", "draw_tt_at_traces__vmax", "map_vars_file",]
+outputs = [ "draw_tt_at_traces__chart_tt_at_traces_wo_sc",]
+
+[operations.interpretation_get_slice]
+type = "map"
+declaration_url = "file://localhost/home/golub/MSM_ComputeModel/execucore_ops/ops/interpretation_get_slice/declaration.toml"
+inputs = [ "filter_maxes__maxes", "get_cube__cube", "create_region__region", "read_recs__rec_coords", "map_vars_file",]
+outputs = [ "get_slice__slices",]
+
+[operations.interpretation_plot_detect_function]
+type = "map"
+declaration_url = "file://localhost/home/golub/MSM_ComputeModel/execucore_ops/ops/interpretation_plot_detect_function/declaration.toml"
+inputs = [ "get_detect_function__detect_function", "plot_detect_function__threshold_value_up", "plot_detect_function__threshold_value_down", "map_vars_file",]
+outputs = [ "plot_detect_function__chart_detect_function",]
