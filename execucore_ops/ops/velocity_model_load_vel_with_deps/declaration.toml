@@ -1,0 +1,17 @@
+type = "program"
+description = "Читает скоростной профиль с явными глубинами из NPY-файла"
+
+[properties]
+module = "file://localhost/$PWD/velocity_model_load_vel_with_deps"
+entrypoint = ["python", "main.py"]
+
+[properties.managers]
+environment = { provider = "miniconda", name = "microseismic" }
+
+[[properties.managers.package]]
+provider = "pip"
+dependencies = "file://localhost/$PWD/requirements.txt"
+
+[[properties.languages]]
+name = "python"
+version = "3.10"

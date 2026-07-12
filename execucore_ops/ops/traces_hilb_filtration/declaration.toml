@@ -1,0 +1,21 @@
+type = "program"
+description = "Вычисляет аналитический сигнал и заменяет амплитуды их модулем"
+
+[properties]
+module = "file://localhost/$PWD/traces_hilb_filtration"
+entrypoint = ["python", "main.py"]
+
+[properties.managers]
+environment = { provider = "miniconda", name = "microseismic" }
+
+[[properties.managers.package]]
+provider = "pip"
+dependencies = "file://localhost/$PWD/requirements.txt"
+
+[[properties.managers.package]]
+provider = "pip"
+dependencies = "file://localhost/$PWD/requirements.txt"
+
+[[properties.languages]]
+name = "python"
+version = "3.10"

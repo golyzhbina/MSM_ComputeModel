@@ -1,0 +1,17 @@
+type = "program"
+description = "Когерентное суммирование с учётом тензора моментов"
+
+[properties]
+module = "file://localhost/$PWD/cube_get_cube_with_tensor"
+entrypoint = ["python", "main.py"]
+
+[properties.managers]
+environment = { provider = "miniconda", name = "microseismic" }
+
+[[properties.managers.package]]
+provider = "pip"
+dependencies = "file://localhost/$PWD/requirements.txt"
+
+[[properties.languages]]
+name = "python"
+version = "3.10"

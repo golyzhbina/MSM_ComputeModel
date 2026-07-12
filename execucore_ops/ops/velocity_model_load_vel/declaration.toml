@@ -1,0 +1,17 @@
+type = "program"
+description = "Читает одномерный NPY-массив скоростей и формирует регулярную сетку глубин"
+
+[properties]
+module = "file://localhost/$PWD/velocity_model_load_vel"
+entrypoint = ["python", "main.py"]
+
+[properties.managers]
+environment = { provider = "miniconda", name = "microseismic" }
+
+[[properties.managers.package]]
+provider = "pip"
+dependencies = "file://localhost/$PWD/requirements.txt"
+
+[[properties.languages]]
+name = "python"
+version = "3.10"

@@ -1,0 +1,14 @@
+type = "program"
+description = "Применяет статические поправки к времени пробега"
+
+[properties]
+module = "file://localhost/$PWD/static_corrections_apply_stat_corrs"
+entrypoint = ["python", "main.py"]
+
+[properties.managers]
+environment = { provider = "miniconda", name = "microseismic" }
+
+
+[[properties.languages]]
+name = "python"
+version = "3.10"

@@ -1,0 +1,21 @@
+type = "program"
+description = "Применяет полосовой и режекторные фильтры"
+
+[properties]
+module = "file://localhost/$PWD/traces_frequency_filtration"
+entrypoint = ["python", "main.py"]
+
+[properties.managers]
+environment = { provider = "miniconda", name = "microseismic" }
+
+[[properties.managers.package]]
+provider = "pip"
+dependencies = "file://localhost/$PWD/requirements.txt"
+
+[[properties.managers.package]]
+provider = "pip"
+dependencies = "file://localhost/$PWD/requirements.txt"
+
+[[properties.languages]]
+name = "python"
+version = "3.10"

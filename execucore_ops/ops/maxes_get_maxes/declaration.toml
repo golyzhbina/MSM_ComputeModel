@@ -1,0 +1,17 @@
+type = "program"
+description = "Находит максимум когерентности на каждом временном срезе"
+
+[properties]
+module = "file://localhost/$PWD/maxes_get_maxes"
+entrypoint = ["python", "main.py"]
+
+[properties.managers]
+environment = { provider = "miniconda", name = "microseismic" }
+
+[[properties.managers.package]]
+provider = "pip"
+dependencies = "file://localhost/$PWD/requirements.txt"
+
+[[properties.languages]]
+name = "python"
+version = "3.10"

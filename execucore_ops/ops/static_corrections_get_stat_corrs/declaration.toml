@@ -1,0 +1,13 @@
+type = "program"
+description = "Вычисляет статические поправки итеративной кросс-корреляцией"
+
+[properties]
+module = "file://localhost/$PWD/static_corrections_get_stat_corrs"
+entrypoint = ["python", "main.py"]
+
+[properties.managers]
+environment = { provider = "miniconda", name = "microseismic" }
+
+[[properties.languages]]
+name = "python"
+version = "3.10"

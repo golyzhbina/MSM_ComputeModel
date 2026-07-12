@@ -1,0 +1,17 @@
+type = "program"
+description = "Получает массив времён пробега на основе решения уравнения Эйконала"
+
+[properties]
+module = "file://localhost/$PWD/travel_time_get_travel_time"
+entrypoint = ["python", "main.py"]
+
+[properties.managers]
+environment = { provider = "miniconda", name = "microseismic" }
+
+[[properties.managers.package]]
+provider = "pip"
+dependencies = "file://localhost/$PWD/requirements.txt"
+
+[[properties.languages]]
+name = "python"
+version = "3.10"
