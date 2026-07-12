@@ -21,7 +21,8 @@ class Interpretator:
     @staticmethod
     def draw_detect_function(detect_function: DetectFunction,
                              out_path: Path,
-                             threshold_value: float = None) -> None:
+                             threshold_value_up: float = None,
+                             threshold_value_down: float = None) -> None:
         """
         Строит график функции детектиции и её модуля.
 
@@ -39,15 +40,21 @@ class Interpretator:
         plt.subplot(2, 1, 1)
         plt.title("График функции детекции", fontsize=16)
         plt.plot(detect_function.t, detect_function.data, linestyle='-', marker='o')
-        if not (threshold_value is None):
-            plt.axhline(y=threshold_value, linewidth=1, color='r', ls ='--')
+        if not (threshold_value_up is None):
+            plt.axhline(y=threshold_value_up, linewidth=1, color='r', ls ='--')
+            plt.axhline(y=-threshold_value_up, linewidth=1, color='r', ls ='--')
+        if not (threshold_value_down is None):
+            plt.axhline(y=threshold_value_down, linewidth=1, color='r', ls ='--')
+            plt.axhline(y=-threshold_value_down, linewidth=1, color='r', ls ='--')
         plt.xlabel("Время (с)", fontsize=14)
         plt.ylabel("Амплитуда", fontsize=14)
 
         plt.subplot(2, 1, 2)
         plt.plot(detect_function.t, np.abs(detect_function.data), linestyle='-', marker='o')
-        if not (threshold_value is None):
-            plt.axhline(y=threshold_value, linewidth=1, color='r', ls ='--')
+        if not (threshold_value_up is None):
+            plt.axhline(y=threshold_value_up, linewidth=1, color='r', ls ='--')
+        if not (threshold_value_down is None):
+            plt.axhline(y=threshold_value_down, linewidth=1, color='r', ls ='--')
         plt.title("График модуля функции детекции", fontsize=16)
         plt.xlabel("Время (с)", fontsize=14)
         plt.ylabel("Амплитуда", fontsize=14)

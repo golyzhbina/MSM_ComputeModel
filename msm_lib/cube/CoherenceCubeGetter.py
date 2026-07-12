@@ -82,7 +82,8 @@ class CoherenceCubeGetter:
         for s_idx, s in enumerate(sou_coords_npy):
             for r_idx, r in enumerate(rec_coords_npy):
                 displ = r - s
-                displ /= np.linalg.norm(displ)
+                if np.linalg.norm(displ) > 1e-6:
+                    displ /= np.linalg.norm(displ)
                 green_tensor = np.array([displ[0] ** 2,
                                          displ[1] ** 2,
                                          displ[2] ** 2,
