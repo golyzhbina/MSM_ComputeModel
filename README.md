@@ -29,6 +29,7 @@ MSM_ComputeModel/
 │   └── static_corrections/     # Статические поправки
 ├── generate_synthetic_data.py    # Генератор синтетических данных
 ├── test_lib.py                 # Пример полного пайплайна
+├── pyproject.toml              # Конфигурация сборки пакета
 └── requirements.txt
 ```
 
@@ -42,12 +43,31 @@ source venv/bin/activate   # Linux/macOS
 pip install -r requirements.txt
 ```
 
-## Быстрый старт
+### Сборка wheel
 
-### 1. Генерация синтетических данных
+Для сборки дистрибутива библиотеки `msm_lib` используется [pyproject.toml](pyproject.toml):
 
 ```bash
-python generate_synthetic_data.py
+pip install build
+python -m build --wheel
+```
+
+Готовый файл появится в каталоге `dist/`, например `msm_lib-0.1.0-py3-none-any.whl`.
+
+Установка из собранного wheel:
+
+```bash
+pip install dist/msm_lib-0.1.0-py3-none-any.whl
+```
+
+## Быстрый старт
+
+### 1. Создайте окржение, соберите и установите wheel-файл библиотеки
+
+### 2. Сгенерируйте синтетические данные
+
+```bash
+python testing/generate_synthetic_data.py
 ```
 
 Скрипт создаёт каталог `synthetic_data/` с файлами:
@@ -60,10 +80,10 @@ python generate_synthetic_data.py
 
 Параметры по умолчанию: 225 приёмников (сетка 15×15), 180 отсчётов на сейсмограмме с шагом дискретизации 2 мс.
 
-### 2. Запуск пайплайна
+### 2. Запустите пайплайн
 
 ```bash
-python test_lib.py
+python testing/simple_workflow.py
 ```
 
 Скрипт выполняет полный цикл обработки:
@@ -78,7 +98,24 @@ python test_lib.py
 8. Поиск и фильтрация максимумов
 9. Сохранение графиков в `synthetic_data/`
 
-### 3. Вычислительная модель
+### 3. Запуск расчетной задачи для фреймворка ExecuCore
+
+Ссылка на фреймворк -- https://gitlab.cloud.nstu.ru/hpc-services/execucore
+
+Для запуска необходимо установить фреймворк и создать нового пользователя операционной системы, на которого будут отправляться вычисления, а также сгенерировать тестовые данные и собрать wheel-файл библиотеки.
+
+1. В файле [testing/execucore_workflow/workflow-app.toml](testing/execucore_workflow/workflow-app.toml) замените "----\*путь к папке репозитория\*----" на путь.
+2. Укажите имя созданного пользователя вместо "----\*название хоста в ssh конфиге\*--"
+3. Укажите свое имя пользователя вместо "----\*ваше имя пользователя\*---".
+4. Во всех файла requiremets.txt, которые лежат в папке каждой операции (execucore_ops/ops) замените "----\*путь к папке репозитория\*----" на путь.
+5. Запустите расчетную задачу из папки testing/execucore_workflow/ командой:
+
+```bash
+ec run -f workflow-app.toml
+```
+6. Отслеживайте выполнение и получайте результаыты работа пайплайна с помощью утилит командной строки, поставляемых ExecuCore,
+
+### 4. Вычислительная модель
 
 В файле [ComputeModelDescription.yaml](ComputeModelDescription.yaml) описан граф вычислительной модели обработки данных поверхностного микросейсмического мониторинга.
 
