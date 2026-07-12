@@ -117,7 +117,7 @@ ec run -f workflow-app.toml
 
 ### 4. Вычислительная модель
 
-В файле [yaml_descriptions/ComputeModelDescription.yaml](yaml_descriptionsComputeModelDescription.yaml) описан граф вычислительной модели обработки данных поверхностного микросейсмического мониторинга.
+В файле [yaml_descriptions/ComputeModelDescription.yaml](yaml_descriptions/ComputeModelDescription.yaml) описан граф вычислительной модели обработки данных поверхностного микросейсмического мониторинга.
 
 Формат описания:
 
