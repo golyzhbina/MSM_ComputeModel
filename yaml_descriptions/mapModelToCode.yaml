@@ -72,7 +72,7 @@ create_region:
     net_coords:
       name: "region_coords"
       type: "List[int]"
-      description: "Границы сетки [start_x, start_y, end_x, end_y], м"
+      description: "Границы сетки (м): start_x, start_y, end_x, end_y"
     step:
       type: "int"
       description: "Шаг между узлами сетки, м"
@@ -183,10 +183,10 @@ get_stat_corrs:
       name: "travel_time_without_sc"
     source_coords:
       type: "List[int]"
-      description: "Координаты [X, Y] опорного источника, м"
+      description: "Координаты опорного источника, м: X, Y"
     time_interval:
       type: "List[int]"
-      description: "Временное окно [начало, конец] в отсчётах"
+      description: "Временное окно в отсчётах:  начало, конец"
     amount_iters:
       type: "int"
       description: "Число итераций выравнивания"
