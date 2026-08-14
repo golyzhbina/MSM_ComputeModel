@@ -15,6 +15,10 @@
     "x": 2120,
     "y": 1333
   },
+  "amount_patches": {
+    "x": 2615,
+    "y": 121
+  },
   "apply_stat_corrs": {
     "x": 2799,
     "y": 860
@@ -239,6 +243,10 @@
     "x": 2253,
     "y": 597
   },
+  "patch_size": {
+    "x": 2808,
+    "y": 98
+  },
   "plot_detect_function": {
     "x": 5305,
     "y": 859
@@ -260,8 +268,8 @@
     "y": 352
   },
   "raw_traces_to_filtered_traces": {
-    "x": 3042,
-    "y": 216
+    "x": 2959,
+    "y": -406
   },
   "raw_traces_to_traces": {
     "x": 2371,
@@ -364,8 +372,8 @@
     "y": 1054
   },
   "traces_path": {
-    "x": 1878,
-    "y": 0
+    "x": 1732,
+    "y": 331
   },
   "traces_to_merge": {
     "x": 2009,
@@ -427,9 +435,25 @@
     "x": 5895,
     "y": 433
   },
+  "window_filtration": {
+    "x": 2771,
+    "y": 248
+  },
+  "window_max_value": {
+    "x": 2446,
+    "y": 228
+  },
   "window_size": {
     "x": 1993,
     "y": 1226
+  },
+  "winfilt_traces": {
+    "x": 3028,
+    "y": 213
+  },
+  "winfilt_traces_to_filtered_traces": {
+    "x": 3127,
+    "y": 323
   },
   "zero_padding": {
     "x": 4393,

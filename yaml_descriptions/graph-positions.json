@@ -1,346 +1,358 @@
 {
   "abs_filtration": {
-    "x": 2708,
-    "y": 591
+    "x": 2757,
+    "y": 997
   },
   "abs_traces": {
-    "x": 2903,
-    "y": 657
+    "x": 2952,
+    "y": 1063
   },
   "abs_traces_to_filtered_traces": {
-    "x": 3041,
-    "y": 629
+    "x": 3090,
+    "y": 1035
   },
   "apply_stat_corrs": {
-    "x": 2750,
-    "y": 860
+    "x": 2799,
+    "y": 1266
   },
   "chart_detect_function": {
-    "x": 5483,
-    "y": 785
+    "x": 5532,
+    "y": 1191
   },
   "chart_max_at_detect_function": {
-    "x": 6228,
-    "y": 1152
+    "x": 6277,
+    "y": 1558
   },
   "chart_maxes_at_square": {
-    "x": 6259,
-    "y": 1468
+    "x": 6308,
+    "y": 1874
   },
   "chart_maxes_at_timeline": {
-    "x": 6233,
-    "y": 1681
+    "x": 6282,
+    "y": 2087
   },
   "chart_tt_at_traces_wo_sc": {
-    "x": 6321,
-    "y": 553
-  },
-  "create_region": {
-    "x": 840,
-    "y": 1589
-  },
-  "cube": {
-    "x": 4702,
-    "y": 910
-  },
-  "cube_with_cumsum": {
-    "x": 4446,
-    "y": 911
-  },
-  "cube_with_cumsum_to_cube": {
-    "x": 4597,
-    "y": 906
-  },
-  "cube_with_tensor_moment": {
-    "x": 3778,
-    "y": 798
-  },
-  "cube_with_tensor_moment_to_cube": {
-    "x": 4600,
-    "y": 786
-  },
-  "cube_with_tensor_moment_to_cube_without_cumsum": {
-    "x": 3928,
-    "y": 840
-  },
-  "cube_without_cumsum": {
-    "x": 4053,
-    "y": 916
-  },
-  "cube_without_tensor_moment": {
-    "x": 3782,
-    "y": 1078
-  },
-  "cube_without_tensor_moment_to_cube": {
-    "x": 4596,
-    "y": 1051
-  },
-  "cube_without_tensor_moment_to_cube_without_cumsum": {
-    "x": 3933,
-    "y": 1018
-  },
-  "detect_function": {
-    "x": 5087,
-    "y": 923
-  },
-  "draw_maxes_at_detect_function": {
-    "x": 5943,
-    "y": 1115
-  },
-  "draw_maxes_at_square": {
-    "x": 5954,
-    "y": 1470
-  },
-  "draw_maxes_at_timeline": {
-    "x": 5965,
-    "y": 1669
-  },
-  "draw_tt_at_traces": {
-    "x": 5941,
-    "y": 568
-  },
-  "eikonal_solve": {
-    "x": 1690,
-    "y": 792
-  },
-  "filter_maxes": {
-    "x": 5368,
-    "y": 1191
-  },
-  "filtered_maxes": {
-    "x": 5538,
-    "y": 1196
-  },
-  "filtered_maxes_to_maxes": {
-    "x": 5664,
-    "y": 1198
-  },
-  "filtered_traces": {
-    "x": 3254,
-    "y": 474
-  },
-  "freq_traces": {
-    "x": 2890,
-    "y": 504
-  },
-  "freq_traces_to_filtered_traces": {
-    "x": 3019,
-    "y": 501
-  },
-  "frequency_filtration": {
-    "x": 2712,
-    "y": 470
-  },
-  "get_coords_on_net": {
-    "x": 1490,
-    "y": 968
-  },
-  "get_cube": {
-    "x": 3523,
-    "y": 1173
-  },
-  "get_cube_with_tensor": {
-    "x": 3594,
-    "y": 932
-  },
-  "get_cumsum": {
-    "x": 4238,
-    "y": 915
-  },
-  "get_detect_function": {
-    "x": 4876,
-    "y": 920
-  },
-  "get_maxes": {
-    "x": 5033,
-    "y": 1086
-  },
-  "get_slice": {
-    "x": 5989,
-    "y": 1855
-  },
-  "get_stat_corrs": {
-    "x": 2422,
-    "y": 1044
-  },
-  "get_travel_time": {
-    "x": 1910,
-    "y": 839
-  },
-  "get_velmodel": {
-    "x": 1108,
-    "y": 794
-  },
-  "hilb_filtration": {
-    "x": 2698,
-    "y": 352
-  },
-  "hilb_traces": {
-    "x": 2891,
-    "y": 369
-  },
-  "hilb_traces_to_filtered_traces": {
-    "x": 3022,
-    "y": 369
-  },
-  "load_vel": {
-    "x": 215,
-    "y": 592
-  },
-  "load_vel_with_deps": {
-    "x": 235,
-    "y": 859
-  },
-  "maxes": {
-    "x": 5801,
-    "y": 1211
-  },
-  "merge_traces": {
-    "x": 2244,
-    "y": 465
-  },
-  "merged_traces": {
-    "x": 2413,
-    "y": 516
-  },
-  "merged_traces_to_filtered_traces": {
-    "x": 2984,
-    "y": 797
-  },
-  "merged_traces_to_traces": {
-    "x": 2486,
-    "y": 421
-  },
-  "plot_detect_function": {
-    "x": 5256,
-    "y": 859
-  },
-  "raw_maxes": {
-    "x": 5179,
-    "y": 1191
-  },
-  "raw_maxes_to_maxes": {
-    "x": 5482,
-    "y": 1291
-  },
-  "raw_traces": {
-    "x": 2108,
-    "y": 352
-  },
-  "raw_traces_to_filtered_traces": {
-    "x": 2993,
-    "y": 216
-  },
-  "raw_traces_to_traces": {
-    "x": 2322,
-    "y": 353
-  },
-  "read_recs": {
-    "x": 734,
-    "y": 1042
-  },
-  "read_traces": {
-    "x": 1942,
-    "y": 348
-  },
-  "rec_coords": {
-    "x": 914,
-    "y": 1036
-  },
-  "rec_coords_on_net": {
-    "x": 1707,
+    "x": 6370,
     "y": 959
   },
+  "create_region": {
+    "x": 889,
+    "y": 1995
+  },
+  "cube": {
+    "x": 4751,
+    "y": 1316
+  },
+  "cube_with_cumsum": {
+    "x": 4495,
+    "y": 1317
+  },
+  "cube_with_cumsum_to_cube": {
+    "x": 4646,
+    "y": 1312
+  },
+  "cube_with_tensor_moment": {
+    "x": 3827,
+    "y": 1204
+  },
+  "cube_with_tensor_moment_to_cube": {
+    "x": 4649,
+    "y": 1192
+  },
+  "cube_with_tensor_moment_to_cube_without_cumsum": {
+    "x": 3977,
+    "y": 1246
+  },
+  "cube_without_cumsum": {
+    "x": 4102,
+    "y": 1322
+  },
+  "cube_without_tensor_moment": {
+    "x": 3831,
+    "y": 1484
+  },
+  "cube_without_tensor_moment_to_cube": {
+    "x": 4645,
+    "y": 1457
+  },
+  "cube_without_tensor_moment_to_cube_without_cumsum": {
+    "x": 3982,
+    "y": 1424
+  },
+  "detect_function": {
+    "x": 5136,
+    "y": 1329
+  },
+  "draw_maxes_at_detect_function": {
+    "x": 5992,
+    "y": 1521
+  },
+  "draw_maxes_at_square": {
+    "x": 6003,
+    "y": 1876
+  },
+  "draw_maxes_at_timeline": {
+    "x": 6014,
+    "y": 2075
+  },
+  "draw_tt_at_traces": {
+    "x": 5990,
+    "y": 974
+  },
+  "eikonal_solve": {
+    "x": 1739,
+    "y": 1198
+  },
+  "filter_maxes": {
+    "x": 5417,
+    "y": 1597
+  },
+  "filtered_maxes": {
+    "x": 5587,
+    "y": 1602
+  },
+  "filtered_maxes_to_maxes": {
+    "x": 5713,
+    "y": 1604
+  },
+  "filtered_traces": {
+    "x": 3303,
+    "y": 880
+  },
+  "freq_traces": {
+    "x": 2939,
+    "y": 910
+  },
+  "freq_traces_to_filtered_traces": {
+    "x": 3068,
+    "y": 907
+  },
+  "frequency_filtration": {
+    "x": 2761,
+    "y": 876
+  },
+  "get_coords_on_net": {
+    "x": 1539,
+    "y": 1374
+  },
+  "get_cube": {
+    "x": 3572,
+    "y": 1579
+  },
+  "get_cube_with_tensor": {
+    "x": 3643,
+    "y": 1338
+  },
+  "get_cumsum": {
+    "x": 4287,
+    "y": 1321
+  },
+  "get_detect_function": {
+    "x": 4925,
+    "y": 1326
+  },
+  "get_maxes": {
+    "x": 5082,
+    "y": 1492
+  },
+  "get_slice": {
+    "x": 6038,
+    "y": 2261
+  },
+  "get_stat_corrs": {
+    "x": 2471,
+    "y": 1450
+  },
+  "get_travel_time": {
+    "x": 1959,
+    "y": 1245
+  },
+  "get_velmodel": {
+    "x": 1157,
+    "y": 1200
+  },
+  "hilb_filtration": {
+    "x": 2747,
+    "y": 758
+  },
+  "hilb_traces": {
+    "x": 2940,
+    "y": 775
+  },
+  "hilb_traces_to_filtered_traces": {
+    "x": 3071,
+    "y": 775
+  },
+  "load_vel": {
+    "x": 264,
+    "y": 998
+  },
+  "load_vel_with_deps": {
+    "x": 284,
+    "y": 1265
+  },
+  "maxes": {
+    "x": 5850,
+    "y": 1617
+  },
+  "merge_traces": {
+    "x": 2293,
+    "y": 871
+  },
+  "merged_traces": {
+    "x": 2462,
+    "y": 922
+  },
+  "merged_traces_to_filtered_traces": {
+    "x": 3033,
+    "y": 1203
+  },
+  "merged_traces_to_traces": {
+    "x": 2535,
+    "y": 827
+  },
+  "plot_detect_function": {
+    "x": 5305,
+    "y": 1265
+  },
+  "raw_maxes": {
+    "x": 5228,
+    "y": 1597
+  },
+  "raw_maxes_to_maxes": {
+    "x": 5531,
+    "y": 1697
+  },
+  "raw_traces": {
+    "x": 2157,
+    "y": 758
+  },
+  "raw_traces_to_filtered_traces": {
+    "x": 3021,
+    "y": 427
+  },
+  "raw_traces_to_traces": {
+    "x": 2371,
+    "y": 759
+  },
+  "read_recs": {
+    "x": 783,
+    "y": 1448
+  },
+  "read_traces": {
+    "x": 1991,
+    "y": 754
+  },
+  "rec_coords": {
+    "x": 963,
+    "y": 1442
+  },
+  "rec_coords_on_net": {
+    "x": 1756,
+    "y": 1365
+  },
   "rec_coords_path": {
-    "x": 453,
-    "y": 1097
+    "x": 502,
+    "y": 1503
   },
   "region": {
-    "x": 1005,
-    "y": 1585
+    "x": 1054,
+    "y": 1991
   },
   "region_coords": {
-    "x": 580,
-    "y": 1594
+    "x": 629,
+    "y": 2000
   },
   "slices": {
-    "x": 6251,
-    "y": 1894
+    "x": 6300,
+    "y": 2300
   },
   "solve_eikonal": {
-    "x": 1492,
-    "y": 786
+    "x": 1541,
+    "y": 1192
   },
   "stat_corrs": {
-    "x": 2583,
-    "y": 920
+    "x": 2632,
+    "y": 1326
   },
   "tensor": {
-    "x": 3546,
-    "y": 1055
+    "x": 3595,
+    "y": 1461
   },
   "traces": {
-    "x": 2530,
-    "y": 349
+    "x": 2579,
+    "y": 755
   },
   "traces_for_stat_corrs": {
-    "x": 2042,
-    "y": 1054
+    "x": 2091,
+    "y": 1460
   },
   "traces_path": {
-    "x": 1829,
-    "y": 0
+    "x": 1732,
+    "y": 737
   },
   "traces_to_merge": {
-    "x": 1960,
-    "y": 579
+    "x": 2009,
+    "y": 985
   },
   "travel_time": {
-    "x": 3215,
-    "y": 952
+    "x": 3264,
+    "y": 1358
   },
   "travel_time_with_sc": {
-    "x": 2934,
-    "y": 946
+    "x": 2983,
+    "y": 1352
   },
   "travel_time_with_sc_to_travel_time": {
-    "x": 3095,
-    "y": 952
+    "x": 3144,
+    "y": 1358
   },
   "travel_time_without_sc": {
-    "x": 2109,
-    "y": 833
+    "x": 2158,
+    "y": 1239
   },
   "travel_time_without_sc_to_travel_time": {
-    "x": 2696,
-    "y": 724
+    "x": 2745,
+    "y": 1130
   },
   "veldata": {
-    "x": 908,
-    "y": 793
+    "x": 957,
+    "y": 1199
   },
   "veldata_path": {
-    "x": 34,
-    "y": 729
+    "x": 83,
+    "y": 1135
   },
   "veldata_with_irregular_depth": {
-    "x": 488,
-    "y": 855
+    "x": 537,
+    "y": 1261
   },
   "veldata_with_irregular_depth_to_veldata": {
-    "x": 720,
-    "y": 851
+    "x": 769,
+    "y": 1257
   },
   "veldata_with_regular_depth": {
-    "x": 503,
-    "y": 574
+    "x": 552,
+    "y": 980
   },
   "veldata_with_regular_depth_to_veldata": {
-    "x": 742,
-    "y": 664
+    "x": 791,
+    "y": 1070
   },
   "velmodel": {
-    "x": 1306,
-    "y": 793
+    "x": 1355,
+    "y": 1199
+  },
+  "window_filtration": {
+    "x": 2771,
+    "y": 654
+  },
+  "winfilt_traces": {
+    "x": 3028,
+    "y": 619
+  },
+  "winfilt_traces_to_filtered_traces": {
+    "x": 3127,
+    "y": 729
   }
 }

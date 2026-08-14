@@ -278,6 +278,32 @@ frequency_filtration:
   expand:
     - "traces"
 
+window_filtration:
+
+  execucore:
+    type: "map"
+    scalar_wrapper: "traces_window_filtration"
+
+  description: ""
+  variables:
+    traces:
+      name: "traces"
+      type: "str"
+      description: "Объект сейсмограммы"
+    amount_patches:
+      name: "amount_patches"
+      type: "int"
+      description: "Количество патчей сейсмоприеников"
+    patch_size:
+      name: "patch_size"
+      type: "int"
+      description: "Количество сейсмоприемников в патче"
+    window_max_value:
+      name: "window_max_value"
+      type: "float"
+      description: "Максимальное абсолютное значение суммарной энергии в окне"
+  expand:
+    - "traces"
 
 merge_traces:
 

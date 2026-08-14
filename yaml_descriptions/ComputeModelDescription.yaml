@@ -47,6 +47,8 @@ graph:
       - filtered_traces
     hilb_traces:
        - filtered_traces
+    winfilt_traces: 
+      - filtered_traces
     stat_corrs: []
     traces_for_stat_corrs: []
     tensor: []
@@ -191,6 +193,15 @@ graph:
         - traces
       outputs:
         - hilb_traces
+      characters:
+        ac_n^2: 1
+        out_mem_n^2: 1
+
+    window_filtration:
+      inputs:
+        - traces
+      outputs:
+        - winfilt_traces
       characters:
         ac_n^2: 1
         out_mem_n^2: 1

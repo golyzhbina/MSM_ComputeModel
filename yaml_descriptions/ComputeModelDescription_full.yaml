@@ -51,6 +51,9 @@ graph:
     threshold_down: []
     vmin: []
     vmax: []
+    amount_patches: []
+    patch_size: []
+    window_max_value: []
 
     # --- объекты пайплайна ---
     veldata_with_regular_depth:
@@ -77,6 +80,8 @@ graph:
     abs_traces:
       - filtered_traces
     hilb_traces:
+      - filtered_traces
+    winfilt_traces: 
       - filtered_traces
     stat_corrs: []
     cube_without_tensor_moment:
@@ -226,6 +231,18 @@ graph:
         - traces
       outputs:
         - hilb_traces
+      characters:
+        ac_n^2: 1
+        out_mem_n^2: 1
+
+    window_filtration:
+      inputs:
+        - traces
+        - amount_patches
+        - patch_size
+        - window_max_value
+      outputs:
+        - winfilt_traces
       characters:
         ac_n^2: 1
         out_mem_n^2: 1
