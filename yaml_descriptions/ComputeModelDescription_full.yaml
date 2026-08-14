@@ -54,6 +54,7 @@ graph:
     amount_patches: []
     patch_size: []
     window_max_value: []
+    time_window_size: []
 
     # --- объекты пайплайна ---
     veldata_with_regular_depth:
@@ -241,6 +242,7 @@ graph:
         - amount_patches
         - patch_size
         - window_max_value
+        - time_window_size
       outputs:
         - winfilt_traces
       characters:

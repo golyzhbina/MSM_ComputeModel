@@ -90,3 +90,41 @@ class TracesFilter:
         """
         traces.data = np.abs(traces.data)
         return traces
+
+    @staticmethod
+    def window_filter_traces(traces: Traces, 
+                             amount_patches: int, 
+                             patch_size: int, 
+                             window_max_value: float,
+                             time_window_size: int):
+
+        
+        def moving_average(a, n):
+            ret = np.cumsum(a**2, dtype=float)
+            ret[n:] = ret[n:] - ret[:-n]
+            for i in range(1, n):
+                ret[i] /= i
+            ret[n:] /= n 
+            return ret
+
+        data = traces.data
+        data = data.reshape((amount_patches, patch_size, -1))
+
+        s = np.zeros([amount_patches, data.shape[2]])
+        mov = []
+    
+        for i in range(0,amount_patches):
+            s[i,:] = data[i,:,:].sum(axis=0)
+            mov.append(moving_average(np.copy(s[i,:]), time_window_size))
+            
+        mov = np.stack(mov, axis=0)
+    
+        ids = np.where(mov >= window_max_value)
+        mask = ids[1] < data.shape[2]
+        ids = (ids[0][mask], ids[1][mask])
+    
+        for i in range(ids[0].shape[0]):
+            data[ids[0][i], :, ids[1][i]] = np.zeros((patch_size))
+
+        return Traces(data, traces.t0, traces.dt, traces.is_normalized)
+    

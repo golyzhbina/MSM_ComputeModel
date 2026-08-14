@@ -302,6 +302,10 @@ window_filtration:
       name: "window_max_value"
       type: "float"
       description: "Максимальное абсолютное значение суммарной энергии в окне"
+    time_window_size:
+      name: "time_window_size"
+      type: "int"
+      description: "Количество отсчетов в окне"
   expand:
     - "traces"
 
